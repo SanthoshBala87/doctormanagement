@@ -30,12 +30,8 @@ function resetDetails() {
 submitButton.addEventListener("click", submitDetails);
 function submitDetails() {
   submitButton.disabled = true;
-  doctorValidation.displayNone(submitButton);
-  doctorValidation.displayNone(resetButton);
   if (!doctorValidation.validateDetails()) {
     submitButton.disabled = false;
-    doctorValidation.displayBlock(submitButton);
-    doctorValidation.displayBlock(resetButton);
     submitButton.disabled = false;
     return;
   }
@@ -48,6 +44,8 @@ async function addDoctorDetails() {
   doctorValidation.displayNone(doctorValidation.errorDataSection);
   doctorValidation.displayNone(addDataSection);
   doctorValidation.displayBlock(loadingAnimation);
+   doctorValidation.displayNone(submitButton);
+   doctorValidation.displayNone(resetButton);
   try {
     const response = await fetch(API_URL, {
       method: "POST",
@@ -60,6 +58,7 @@ async function addDoctorDetails() {
       const error = await response.json();
       doctorValidation.assignErrors(error);
       showData(doctorValidation.errorDataSection);
+      doctorValidation.displayNone(loadingAnimation);
       doctorValidation.displayBlock(submitButton);
       doctorValidation.displayBlock(resetButton);
       return;
