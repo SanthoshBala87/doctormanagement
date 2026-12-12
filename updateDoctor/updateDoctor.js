@@ -23,18 +23,15 @@ const updateLoadingContainer=document.querySelector(".update-loading-container")
 
 getDetails.addEventListener("click", getId);
 function getId() {
-  doctorValidation.displayNone(getDetails);
   getDetails.disabled = true;
   const errors = {};
   if (validateId(errors)) {
     setIdError(errors);
-    doctorValidation.displayBlock(getDetails);
     getDetails.disabled = false;
     return;
   }
   setIdError(errors);
   getDoctorData();
-  doctorValidation.displayBlock(getDetails);
   getDetails.disabled = false;
 }
 
@@ -57,6 +54,7 @@ function setIdError(errors) {
 }
 
 async function getDoctorData(){
+  doctorValidation.displayNone(getDetails);
   doctorValidation.displayFlex(loadingContainer);
     const id = doctorId.value.trim().split("DID")[1];
     const response = await fetch(
@@ -65,6 +63,8 @@ async function getDoctorData(){
     if(!response.ok){
         const error=await response.json();
         doctorValidation.displayBlock(doctorIdError);
+        doctorValidation.displayFlexNone(loadingContainer);
+        doctorValidation.displayBlock(getDetails);
         doctorIdError.textContent=error.exceptions.exception;
         console.log(error);
         return;
@@ -74,6 +74,7 @@ async function getDoctorData(){
     const data=await response.json();
     setDoctorData(data);
     doctorValidation.displayFlexNone(loadingContainer);
+    doctorValidation.displayBlock(getDetails);
 }
 
 function setDoctorData(data) {
