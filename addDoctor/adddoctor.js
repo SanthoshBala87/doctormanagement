@@ -40,6 +40,8 @@ function submitDetails() {
     return;
   }
   addDoctorDetails();
+  doctorValidation.displayBlock(submitButton);
+  doctorValidation.displayBlock(resetButton);
   submitButton.disabled = false;
 }
 
@@ -65,8 +67,6 @@ async function addDoctorDetails() {
     const data = await response.json();
     postData(data);
     doctorValidation.displayNone(loadingAnimation);
-    doctorValidation.displayBlock(submitButton);
-    doctorValidation.displayBlock(resetButton);
     showData(addDataSection);
   } catch (exception) {
     // console.log(exception.message);
