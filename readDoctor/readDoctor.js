@@ -20,6 +20,7 @@ async function readAllDoctors() {
       const error = await response.json();
       displayFlex(message);
       errorMessage.textContent = error.exceptions.exception;
+      displayFlexNone(loadingContainer);
       return;
     }
     displayFlexNone(message);
