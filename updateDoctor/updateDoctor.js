@@ -66,7 +66,6 @@ async function getDoctorData(){
         doctorValidation.displayFlexNone(loadingContainer);
         doctorValidation.displayBlock(getDetails);
         doctorIdError.textContent=error.exceptions.exception;
-        console.log(error);
         return;
     }
     doctorValidation.displayNone(doctorIdError);
@@ -136,7 +135,6 @@ async function editDoctorDetails() {
     showData(addDataSection);
     doctorValidation.displayFlexNone(updateLoadingContainer);
   } catch (exception) {
-    console.log(exception.message);
   }
 }
 
