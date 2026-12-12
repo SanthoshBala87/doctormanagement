@@ -40,8 +40,6 @@ function submitDetails() {
     return;
   }
   addDoctorDetails();
-  doctorValidation.displayBlock(submitButton);
-  doctorValidation.displayBlock(resetButton);
   submitButton.disabled = false;
 }
 
@@ -62,12 +60,16 @@ async function addDoctorDetails() {
       const error = await response.json();
       doctorValidation.assignErrors(error);
       showData(doctorValidation.errorDataSection);
+      doctorValidation.displayBlock(submitButton);
+      doctorValidation.displayBlock(resetButton);
       return;
     }
     const data = await response.json();
     postData(data);
     doctorValidation.displayNone(loadingAnimation);
     showData(addDataSection);
+    doctorValidation.displayBlock(submitButton);
+    doctorValidation.displayBlock(resetButton);
   } catch (exception) {
     // console.log(exception.message);
   }
