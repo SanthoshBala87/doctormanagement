@@ -24,11 +24,9 @@ async function readAllDoctors() {
     }
     displayFlexNone(message);
     const data = await response.json();
-    console.log(data);
     displayData(data);
     displayFlexNone(loadingContainer);
   } catch (error) {
-    console.log(error.message);
   }
 }
 
