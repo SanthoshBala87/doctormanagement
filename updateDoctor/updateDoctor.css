@@ -40,6 +40,8 @@ main{
   padding: .5rem;
   border: 2px solid white;
   border-radius: 8px;
+  position: relative;
+  z-index: 2;
 }
 
 /* Doctor details sections */
@@ -125,6 +127,11 @@ main{
   padding: 4px;
 }
 
+/* Loading animation */
+.loading{
+  background-color: rgb(105, 102, 102);
+}
+
 /* Error Data */
 .error-data{
   width: 90%;
@@ -186,4 +193,8 @@ footer {
 
 .display-none{
   display:none;
+}
+
+.display-flex{
+  display: flex;
 }

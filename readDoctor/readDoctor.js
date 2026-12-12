@@ -8,8 +8,12 @@ const template = document.querySelector(".doctor-template");
 
 const readButton = document.querySelector("#read-all-doctors");
 
+const loadingContainer = document.querySelector(".loading-container");
+
 readButton.addEventListener("click", readAllDoctors);
 async function readAllDoctors() {
+  displayNone(readButton);
+  displayFlex(loadingContainer);
   try {
     const response = await fetch(API_URL);
     if (!response.ok) {
@@ -22,6 +26,7 @@ async function readAllDoctors() {
     const data = await response.json();
     console.log(data);
     displayData(data);
+    displayFlexNone(loadingContainer);
   } catch (error) {
     console.log(error.message);
   }
@@ -55,6 +60,11 @@ function displayFlex(variable) {
 function displayFlexNone(variable) {
   variable.classList.add("display-none");
   variable.classList.remove("display-flex");
+}
+
+function displayNone(variable) {
+  variable.classList.add("display-none");
+  variable.classList.remove("display-block");
 }
 
 function displayBlock(variable) {

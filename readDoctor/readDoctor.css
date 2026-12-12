@@ -94,6 +94,13 @@ main {
   background-color: blue;
   color: white;
   cursor: pointer;
+  position:relative;
+  z-index:9;
+}
+
+/* Loading animation */
+.loading{
+ background-color:gray;
 }
 
 .show-doctor-data{

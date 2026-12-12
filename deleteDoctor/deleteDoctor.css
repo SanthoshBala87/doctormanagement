@@ -40,6 +40,8 @@ main{
   padding: .5rem;
   border: 2px solid white;
   border-radius: 8px;
+  position:relative;
+  z-index:0;
 }
 
 /* Doctor details sections */
@@ -70,6 +72,11 @@ main{
   font-size: 1rem;
 }
 
+/* Loading animation */
+.loading{
+  background-color: rgb(105, 102, 102);
+}
+
 /* Error class */
 .doctor-id-error{
   display: none;
@@ -84,11 +91,13 @@ main{
   width: 90%;
   margin: .5rem auto;
   padding: .5rem;
-  border: 2px solid black;
+  border: 2px solid white;
   border-radius: .5rem;
-  background-color: white;
+  background-color: rgb(105, 102, 102);
   display: none;
   overflow: auto;
+  position: relative;
+  z-index: 0;
 }
 
 #data-table{
@@ -96,17 +105,18 @@ main{
   border: 1px solid black;
   border-collapse: collapse;
   text-align: left;
+  color: white;
 }
 
 #data-table tbody tr th{
   width: 50%;
-  border: 1px solid black;
+  border: 1px solid white;
   padding: 4px;
 }
 
 #data-table tbody tr td{
   width: 50%;
-  border: 1px solid black;
+  border: 1px solid white;
   padding: 4px;
 }
 
@@ -149,4 +159,8 @@ footer {
 
 .display-none{
   display:none;
+}
+
+.display-flex{
+  display: flex;
 }

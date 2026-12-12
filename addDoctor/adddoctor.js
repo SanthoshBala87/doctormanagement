@@ -16,6 +16,8 @@ const submitButton = document.querySelector("#submit-button");
 
 const addDataSection = document.querySelector(".add-data");
 
+const loadingAnimation=document.querySelector(".loading");
+
 resetButton.addEventListener("click", resetDetails);
 function resetDetails() {
   doctorValidation.doctorName.value = "";
@@ -28,8 +30,14 @@ function resetDetails() {
 submitButton.addEventListener("click", submitDetails);
 function submitDetails() {
   submitButton.disabled = true;
+  doctorValidation.displayNone(submitButton);
+  doctorValidation.displayNone(resetButton);
+  doctorValidation.displayBlock(loadingAnimation);
   if (!doctorValidation.validateDetails()) {
     submitButton.disabled = false;
+    doctorValidation.displayBlock(submitButton);
+    doctorValidation.displayBlock(resetButton);
+    doctorValidation.displayNone(loadingAnimation);
     return;
   }
   addDoctorDetails();
@@ -57,6 +65,7 @@ async function addDoctorDetails() {
     const data = await response.json();
     postData(data);
     showData(addDataSection);
+    doctorValidation.displayNone(loadingAnimation);
   } catch (exception) {
     // console.log(exception.message);
   }

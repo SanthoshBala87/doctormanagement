@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="./updateDoctor.css">
+        <link rel="stylesheet" href="../utilities/loadingAnimation.css">
         <title>Edit Doctor</title>
     </head>
     <body>
@@ -17,6 +18,9 @@
                     <input type="text" id="doctor-id" name="doctorId" required autocomplete="on" value="DID">
                 </section>
                 <button type="button" id="get-doctor-details">Get doctor Details</button>
+                <div class="loading-container display-none">
+                    <div class="loading"></div>
+                </div>
                 <p class="doctor-id-error"></p>
             </section>
 
@@ -55,6 +59,9 @@
             <section class="doctor-details buttons">
                 <button type="reset" id="reset-button">Reset</button>
                 <button type="submit" id="submit-button">Submit</button>
+                <div class="update-loading-container display-none">
+                    <div class="loading"></div>
+                </div>
             </section>
 
             <section class="add-data">

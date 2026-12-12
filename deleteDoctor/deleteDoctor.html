@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="./deleteDoctor.css">
+        <link rel="stylesheet" href="../utilities/loadingAnimation.css">
         <title>Delete Doctor</title>
     </head>
     <body>
@@ -17,6 +18,9 @@
                     <input type="text" id="doctor-id" name="doctorId" required autocomplete="on" value="DID">
                 </section>
                 <button type="button" id="get-doctor-details">Get doctor Details</button>
+                <div class="loading-container display-none">
+                    <div class="loading"></div>
+                </div>
                 <p class="doctor-id-error"></p>
             </section>
 
@@ -47,6 +51,9 @@
                     </tbody>
                 </table>
                 <button type="button" id="delete-doctor">Delete</button>
+                <div class="loading-container delete-loading-container display-none">
+                    <div class="loading"></div>
+                </div>
             </section>
             
             <section>

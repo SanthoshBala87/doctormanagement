@@ -11,6 +11,9 @@ const successMessage = document.querySelector(".success-message");
 
 const addDataSection = document.querySelector(".add-data");
 
+const loadingContainer = document.querySelector(".loading-container");
+const deleteLoadingContainer = document.querySelector(".delete-loading-container");
+
 const doctorId = document.querySelector("#doctor-id");
 const doctorIdError = document.querySelector(".doctor-id-error");
 
@@ -19,14 +22,19 @@ getDetails.addEventListener("click", getId);
 function getId() {
   displayNone(successMessage);
   displayNone(addDataSection);
+  displayNone(getDetails);
   getDetails.disabled = true;
   const errors = {};
   if (validateId(errors)) {
     setIdError(errors);
+    displayBlock(getDetails);
+    getDetails.disabled = false;
+    return;
   }
   setIdError(errors);
   getDoctorData();
   getDetails.disabled = false;
+  displayBlock(getDetails);
 }
 
 function validateId(errors) {
@@ -48,6 +56,7 @@ function setIdError(errors) {
 }
 
 async function getDoctorData() {
+  displayFlex(loadingContainer);
   const id = doctorId.value.trim().split("DID")[1];
   const response = await fetch(
     `https://doctor-management-api-7u18.onrender.com/api/doctor/${id}`,
@@ -63,6 +72,7 @@ async function getDoctorData() {
   doctorIdError.textContent = "";
   const data = await response.json();
   setDoctorData(data);
+  displayFlexNone(loadingContainer);
 }
 
 function setDoctorData(data) {
@@ -77,7 +87,7 @@ function setDoctorData(data) {
 deleteDoctor.addEventListener("click", deleteDoctorDetails);
 async function deleteDoctorDetails() {
   deleteDoctor.disabled = true;
-  displayNone(addDataSection);
+  displayFlex(deleteLoadingContainer);
   try {
     const id = doctorId.value.trim().split("DID")[1];
     const response = await fetch(
@@ -96,6 +106,8 @@ async function deleteDoctorDetails() {
     displayBlock(successMessage);
     showData(successMessage);
     deleteDoctor.disabled = false;
+    displayFlexNone(deleteLoadingContainer);
+    displayNone(addDataSection);
   } catch (exception) {
     console.log(exception.message);
   }
@@ -114,7 +126,17 @@ function displayBlock(variable) {
   variable.classList.remove("display-none");
 }
 
+function displayFlex(variable) {
+  variable.classList.add("display-flex");
+  variable.classList.remove("display-none");
+}
+
 function displayNone(variable) {
   variable.classList.add("display-none");
   variable.classList.remove("display-block");
+}
+
+function displayFlexNone(variable) {
+  variable.classList.add("display-none");
+  variable.classList.remove("display-flex");
 }

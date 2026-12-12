@@ -144,3 +144,8 @@ export function displayFlex(variable) {
   variable.classList.add("display-flex");
   variable.classList.remove("display-none");
 }
+
+export function displayFlexNone(variable) {
+  variable.classList.add("display-none");
+  variable.classList.remove("display-flex");
+}

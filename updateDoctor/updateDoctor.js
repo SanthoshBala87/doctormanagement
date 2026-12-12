@@ -17,15 +17,24 @@ const doctorId = document.querySelector("#doctor-id");
 const doctorIdError = document.querySelector(".doctor-id-error");
 
 const getDetails = document.querySelector("#get-doctor-details");
+
+const loadingContainer=document.querySelector(".loading-container");
+const updateLoadingContainer=document.querySelector(".update-loading-container");
+
 getDetails.addEventListener("click", getId);
 function getId() {
+  doctorValidation.displayNone(getDetails);
   getDetails.disabled = true;
   const errors = {};
   if (validateId(errors)) {
     setIdError(errors);
+    doctorValidation.displayBlock(getDetails);
+    getDetails.disabled = false;
+    return;
   }
   setIdError(errors);
   getDoctorData();
+  doctorValidation.displayBlock(getDetails);
   getDetails.disabled = false;
 }
 
@@ -48,6 +57,7 @@ function setIdError(errors) {
 }
 
 async function getDoctorData(){
+  doctorValidation.displayFlex(loadingContainer);
     const id = doctorId.value.trim().split("DID")[1];
     const response = await fetch(
       `https://doctor-management-api-7u18.onrender.com/api/doctor/${id}`,
@@ -63,6 +73,7 @@ async function getDoctorData(){
     doctorIdError.textContent ="";
     const data=await response.json();
     setDoctorData(data);
+    doctorValidation.displayFlexNone(loadingContainer);
 }
 
 function setDoctorData(data) {
@@ -85,7 +96,11 @@ function resetDetails() {
 submitButton.addEventListener("click", submitDetails);
 function submitDetails() {
   submitButton.disabled = true;
+  doctorValidation.displayNone(resetButton);
+  doctorValidation.displayNone(submitButton);
   if (!doctorValidation.validateDetails()) {
+    doctorValidation.displayBlock(resetButton);
+    doctorValidation.displayBlock(submitButton);
     submitButton.disabled = false;
     return;
   }
@@ -96,6 +111,7 @@ function submitDetails() {
 async function editDoctorDetails() {
   doctorValidation.displayNone(doctorValidation.errorDataSection);
   doctorValidation.displayNone(addDataSection);
+  doctorValidation.displayFlex(updateLoadingContainer);
   try {
     const id = doctorId.value.trim().split("DID")[1];
     const response = await fetch(
@@ -117,6 +133,7 @@ async function editDoctorDetails() {
     const data = await response.json();
     postData(data);
     showData(addDataSection);
+    doctorValidation.displayFlexNone(updateLoadingContainer);
   } catch (exception) {
     console.log(exception.message);
   }
