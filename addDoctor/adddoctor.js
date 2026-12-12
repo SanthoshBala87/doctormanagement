@@ -69,7 +69,9 @@ async function addDoctorDetails() {
     doctorValidation.displayBlock(submitButton);
     doctorValidation.displayBlock(resetButton);
   } catch (exception) {
-    // console.log(exception.message);
+    doctorValidation.displayNone(loadingAnimation);
+    doctorValidation.displayBlock(submitButton);
+    doctorValidation.displayBlock(resetButton);
   }
 }
 
