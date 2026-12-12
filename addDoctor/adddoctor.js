@@ -32,12 +32,11 @@ function submitDetails() {
   submitButton.disabled = true;
   doctorValidation.displayNone(submitButton);
   doctorValidation.displayNone(resetButton);
-  doctorValidation.displayBlock(loadingAnimation);
   if (!doctorValidation.validateDetails()) {
     submitButton.disabled = false;
     doctorValidation.displayBlock(submitButton);
     doctorValidation.displayBlock(resetButton);
-    doctorValidation.displayNone(loadingAnimation);
+    submitButton.disabled = false;
     return;
   }
   addDoctorDetails();
@@ -48,6 +47,7 @@ function submitDetails() {
 async function addDoctorDetails() {
   doctorValidation.displayNone(doctorValidation.errorDataSection);
   doctorValidation.displayNone(addDataSection);
+  doctorValidation.displayBlock(loadingAnimation);
   try {
     const response = await fetch(API_URL, {
       method: "POST",
@@ -64,10 +64,10 @@ async function addDoctorDetails() {
     }
     const data = await response.json();
     postData(data);
-    showData(addDataSection);
     doctorValidation.displayNone(loadingAnimation);
     doctorValidation.displayBlock(submitButton);
     doctorValidation.displayBlock(resetButton);
+    showData(addDataSection);
   } catch (exception) {
     // console.log(exception.message);
   }
