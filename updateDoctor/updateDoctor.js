@@ -96,11 +96,7 @@ function resetDetails() {
 submitButton.addEventListener("click", submitDetails);
 function submitDetails() {
   submitButton.disabled = true;
-  doctorValidation.displayNone(resetButton);
-  doctorValidation.displayNone(submitButton);
   if (!doctorValidation.validateDetails()) {
-    doctorValidation.displayBlock(resetButton);
-    doctorValidation.displayBlock(submitButton);
     submitButton.disabled = false;
     return;
   }
@@ -111,6 +107,8 @@ function submitDetails() {
 async function editDoctorDetails() {
   doctorValidation.displayNone(doctorValidation.errorDataSection);
   doctorValidation.displayNone(addDataSection);
+  doctorValidation.displayNone(resetButton);
+  doctorValidation.displayNone(submitButton);
   doctorValidation.displayFlex(updateLoadingContainer);
   try {
     const id = doctorId.value.trim().split("DID")[1];
@@ -128,14 +126,19 @@ async function editDoctorDetails() {
       const error = await response.json();
       doctorValidation.assignErrors(error);
       showData(doctorValidation.errorDataSection);
+      doctorValidation.displayFlexNone(updateLoadingContainer);
+      doctorValidation.displayBlock(resetButton);
+      doctorValidation.displayBlock(submitButton);
       return;
     }
     const data = await response.json();
     postData(data);
     showData(addDataSection);
     doctorValidation.displayFlexNone(updateLoadingContainer);
+    doctorValidation.displayBlock(resetButton);
+    doctorValidation.displayBlock(submitButton);
   } catch (exception) {
-    
+
   }
 }
 
