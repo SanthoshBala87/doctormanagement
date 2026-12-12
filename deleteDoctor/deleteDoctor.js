@@ -22,19 +22,16 @@ getDetails.addEventListener("click", getId);
 function getId() {
   displayNone(successMessage);
   displayNone(addDataSection);
-  displayNone(getDetails);
   getDetails.disabled = true;
   const errors = {};
   if (validateId(errors)) {
     setIdError(errors);
-    displayBlock(getDetails);
     getDetails.disabled = false;
     return;
   }
   setIdError(errors);
   getDoctorData();
   getDetails.disabled = false;
-  displayBlock(getDetails);
 }
 
 function validateId(errors) {
@@ -56,6 +53,7 @@ function setIdError(errors) {
 }
 
 async function getDoctorData() {
+  displayNone(getDetails);
   displayFlex(loadingContainer);
   const id = doctorId.value.trim().split("DID")[1];
   const response = await fetch(
@@ -66,6 +64,8 @@ async function getDoctorData() {
     displayNone(addDataSection);
     displayBlock(doctorIdError);
     doctorIdError.textContent = error.exceptions.exception;
+    displayFlexNone(loadingContainer);
+    displayBlock(getDetails);
     return;
   }
   displayNone(doctorIdError);
@@ -73,6 +73,7 @@ async function getDoctorData() {
   const data = await response.json();
   setDoctorData(data);
   displayFlexNone(loadingContainer);
+  displayBlock(getDetails);
 }
 
 function setDoctorData(data) {
@@ -87,6 +88,7 @@ function setDoctorData(data) {
 deleteDoctor.addEventListener("click", deleteDoctorDetails);
 async function deleteDoctorDetails() {
   deleteDoctor.disabled = true;
+  displayNone(deleteDoctor);
   displayFlex(deleteLoadingContainer);
   try {
     const id = doctorId.value.trim().split("DID")[1];
@@ -100,6 +102,8 @@ async function deleteDoctorDetails() {
       },
     );
     if (!response.ok) {
+      displayFlexNone(deleteLoadingContainer);
+      displayBlock(deleteDoctor);
       return;
     }
     const data = await response.text();
@@ -107,9 +111,11 @@ async function deleteDoctorDetails() {
     showData(successMessage);
     deleteDoctor.disabled = false;
     displayFlexNone(deleteLoadingContainer);
+    displayBlock(deleteDoctor);
     displayNone(addDataSection);
   } catch (exception) {
-    console.log(exception.message);
+    displayFlexNone(deleteLoadingContainer);
+    displayBlock(deleteDoctor);
   }
 }
 
