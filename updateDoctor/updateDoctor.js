@@ -135,6 +135,7 @@ async function editDoctorDetails() {
     showData(addDataSection);
     doctorValidation.displayFlexNone(updateLoadingContainer);
   } catch (exception) {
+    
   }
 }
 
