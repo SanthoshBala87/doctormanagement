@@ -138,7 +138,9 @@ async function editDoctorDetails() {
     doctorValidation.displayBlock(resetButton);
     doctorValidation.displayBlock(submitButton);
   } catch (exception) {
-
+    doctorValidation.displayFlexNone(updateLoadingContainer);
+    doctorValidation.displayBlock(resetButton);
+    doctorValidation.displayBlock(submitButton);
   }
 }
 
