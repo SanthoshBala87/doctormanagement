@@ -32,7 +32,6 @@ function submitDetails() {
   submitButton.disabled = true;
   if (!doctorValidation.validateDetails()) {
     submitButton.disabled = false;
-    submitButton.disabled = false;
     return;
   }
   addDoctorDetails();
@@ -43,9 +42,9 @@ function submitDetails() {
 async function addDoctorDetails() {
   doctorValidation.displayNone(doctorValidation.errorDataSection);
   doctorValidation.displayNone(addDataSection);
-  doctorValidation.displayBlock(loadingAnimation);
    doctorValidation.displayNone(submitButton);
    doctorValidation.displayNone(resetButton);
+   doctorValidation.displayBlock(loadingAnimation);
   try {
     const response = await fetch(API_URL, {
       method: "POST",
