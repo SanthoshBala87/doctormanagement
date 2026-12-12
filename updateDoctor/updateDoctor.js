@@ -21,6 +21,8 @@ const getDetails = document.querySelector("#get-doctor-details");
 const loadingContainer=document.querySelector(".loading-container");
 const updateLoadingContainer=document.querySelector(".update-loading-container");
 
+const doctorDetailsContainer=document.querySelector(".doctor-details-container");
+
 getDetails.addEventListener("click", getId);
 function getId() {
   getDetails.disabled = true;
@@ -74,6 +76,7 @@ async function getDoctorData(){
     setDoctorData(data);
     doctorValidation.displayFlexNone(loadingContainer);
     doctorValidation.displayBlock(getDetails);
+    doctorValidation.displayBlock(doctorDetailsContainer);
 }
 
 function setDoctorData(data) {
@@ -137,6 +140,7 @@ async function editDoctorDetails() {
     doctorValidation.displayFlexNone(updateLoadingContainer);
     doctorValidation.displayBlock(resetButton);
     doctorValidation.displayBlock(submitButton);
+    doctorValidation.displayNone(doctorDetailsContainer);
   } catch (exception) {
     doctorValidation.displayFlexNone(updateLoadingContainer);
     doctorValidation.displayBlock(resetButton);
